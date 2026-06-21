@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Quote Generator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:palevioletred;
+}
+
+.container{
+    width:500px;
+    background:lightgreen;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#quote{
+    font-size:22px;
+    margin:20px 0;
+    color:#333;
+    min-height:80px;
+}
+
+#author{
+    color:#666;
+    margin-bottom:20px;
+}
+
+button{
+    padding:12px 20px;
+    margin:5px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    color:white;
+    background:green;
+}
+
+button:hover{
+    opacity:0.9;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Random Quote Generator</h1>
+
+    <div id="quote">
+        Click the button to generate a quote.
+    </div>
+
+    <div id="author"></div>
+
+    <button onclick="generateQuote()">
+        New Quote
+    </button>
+
+    <button onclick="copyQuote()">
+        Copy Quote
+    </button>
+
+</div>
+
+<script>
+
+const quotes = [
+
+{
+quote:"Success is not final, failure is not fatal: it is the courage to continue that counts.",
+author:"Winston Churchill"
+},
+
+{
+quote:"The future depends on what you do today.",
+author:"Mahatma Gandhi"
+},
+
+{
+quote:"Believe you can and you're halfway there.",
+author:"Theodore Roosevelt"
+},
+
+{
+quote:"Dream big and dare to fail.",
+author:"Norman Vaughan"
+},
+
+{
+quote:"Do something today that your future self will thank you for.",
+author:"Unknown"
+}
+
+];
+
+function generateQuote(){
+
+const random =
+Math.floor(Math.random() * quotes.length);
+
+document.getElementById("quote").innerHTML =
+`"${quotes[random].quote}"`;
+
+document.getElementById("author").innerHTML =
+`- ${quotes[random].author}`;
+}
+
+function copyQuote(){
+
+const text =
+document.getElementById("quote").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Quote Copied!");
+}
+
+generateQuote();
+
+</script>
+
+</body>
+</html>
